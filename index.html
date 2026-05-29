@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio Interactivo de Análisis Numérico</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-grid"></div>
+    <nav class="topbar">
+      <div class="brand">
+        <span class="logo-mark">∑</span>
+        <div>
+          <strong>Laboratorio Interactivo</strong>
+          <small>Análisis Numérico · Actividades paso a paso</small>
+        </div>
+      </div>
+      <div class="badges">
+        <span>MathJax</span>
+        <span>Iteraciones</span>
+        <span>Tablas</span>
+      </div>
+    </nav>
+    <section class="hero-content">
+      <div>
+        <p class="eyebrow">Recurso educativo tipo GeoGebra / OVA</p>
+        <h1>Aprende métodos numéricos ingresando valores y viendo cada ciclo del algoritmo.</h1>
+        <p class="lead">Esta web convierte ejercicios de interpolación, falsa posición, mínimos cuadrados y regresión en laboratorios interactivos con sustitución numérica, tablas intermedias, validaciones y resultados interpretados.</p>
+        <div class="hero-actions">
+          <a href="#lagrange" class="btn primary">Empezar con Lagrange</a>
+          <a href="#guia" class="btn secondary">Ver guía pedagógica</a>
+        </div>
+      </div>
+      <aside class="formula-card">
+        <span class="tag">Fórmula central</span>
+        <div class="math-display">\[P_n(x)=\sum_{i=0}^{n-1} f(x_i)L_i(x)\]</div>
+        <p>El estudiante ingresa los puntos y el sistema construye las bases \(L_i(x)\), el polinomio y la evaluación.</p>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section id="guia" class="section guide">
+      <div class="section-title">
+        <p class="eyebrow">Diseño pedagógico</p>
+        <h2>Cómo usar el laboratorio en clase</h2>
+        <p>La idea no es memorizar fórmulas, sino observar cómo el método transforma datos iniciales en una respuesta numérica verificable.</p>
+      </div>
+      <div class="guide-grid">
+        <article class="mini-card">
+          <span>1</span>
+          <h3>Explorar</h3>
+          <p>El estudiante cambia datos, intervalos o funciones para observar qué condiciones se cumplen antes de resolver.</p>
+        </article>
+        <article class="mini-card">
+          <span>2</span>
+          <h3>Calcular</h3>
+          <p>La web muestra fórmulas, sustituciones, ciclos, sumatorias, matrices y tablas de iteración.</p>
+        </article>
+        <article class="mini-card">
+          <span>3</span>
+          <h3>Interpretar</h3>
+          <p>Cada resultado incluye una conclusión sencilla para relacionar el cálculo con el significado del método.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lagrange" class="lab-section">
+      <div class="lab-header">
+        <div>
+          <p class="eyebrow">Módulo 1</p>
+          <h2>Interpolación de Lagrange</h2>
+          <p>Construye el polinomio interpolador a partir de puntos \((x_i,y_i)\) y visualiza cada base \(L_i(x)\).</p>
+        </div>
+        <div class="math-chip">\(P(x)=\sum y_iL_i(x)\)</div>
+      </div>
+      <div class="lab-grid">
+        <aside class="input-panel">
+          <h3>Entrada de datos</h3>
+          <label>Puntos \((x,y)\). Usa una línea por punto:</label>
+          <textarea id="lagrangePoints" rows="6">0;1
+1;3
+2;0</textarea>
+          <label>Valor a evaluar \(x\) opcional:</label>
+          <input id="lagrangeEval" type="text" value="1.5" />
+          <div class="button-row">
+            <button onclick="runLagrange()">Resolver Lagrange</button>
+            <button class="ghost" onclick="loadExample('lagrange-libro')">Ejemplo t-v</button>
+          </div>
+          <p class="hint">Tip: puedes pegar datos como <code>1;800</code>, <code>3;2310</code>, etc.</p>
+        </aside>
+        <article class="output-panel">
+          <div id="lagrangeOutput" class="output"></div>
+          <canvas id="lagrangeCanvas" width="800" height="360" class="plot"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section id="lineal" class="lab-section alt">
+      <div class="lab-header">
+        <div>
+          <p class="eyebrow">Módulo 2</p>
+          <h2>Interpolación lineal y error porcentual</h2>
+          <p>Permite estimar un valor entre dos puntos y comparar contra un valor real si se conoce.</p>
+        </div>
+        <div class="math-chip">\(f(x)=f(x_0)+\frac{f(x_1)-f(x_0)}{x_1-x_0}(x-x_0)\)</div>
+      </div>
+      <div class="lab-grid compact">
+        <aside class="input-panel">
+          <h3>Entrada de datos</h3>
+          <div class="two-col">
+            <label>\(x_0\)<input id="linX0" value="9" /></label>
+            <label>\(f(x_0)\)<input id="linY0" value="0.9542425" /></label>
+            <label>\(x_1\)<input id="linX1" value="11" /></label>
+            <label>\(f(x_1)\)<input id="linY1" value="1.0413927" /></label>
+            <label>\(x\) a estimar<input id="linX" value="10" /></label>
+            <label>Valor real opcional<input id="linReal" value="1" /></label>
+          </div>
+          <div class="button-row">
+            <button onclick="runLinearInterpolation()">Calcular interpolación</button>
+            <button class="ghost" onclick="loadExample('linear-log')">Ejemplo log(10)</button>
+          </div>
+        </aside>
+        <article class="output-panel">
+          <div id="linearOutput" class="output"></div>
+          <canvas id="linearCanvas" width="800" height="320" class="plot"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section id="falsa" class="lab-section">
+      <div class="lab-header">
+        <div>
+          <p class="eyebrow">Módulo 3</p>
+          <h2>Método de Falsa Posición</h2>
+          <p>Analiza intervalos, calcula \(x_r\), actualiza los extremos y detiene por iteraciones o por error.</p>
+        </div>
+        <div class="math-chip">\(x_r=b-\frac{f(b)(a-b)}{f(a)-f(b)}\)</div>
+      </div>
+      <div class="lab-grid">
+        <aside class="input-panel">
+          <h3>Entrada de datos</h3>
+          <label>Función \(f(x)\)</label>
+          <input id="falseFunc" value="x^3 - x - 2" />
+          <div class="two-col">
+            <label>Extremo \(a\)<input id="falseA" value="1" /></label>
+            <label>Extremo \(b\)<input id="falseB" value="2" /></label>
+            <label>Iteraciones máximas<input id="falseIter" value="3" /></label>
+            <label>Error máximo %<input id="falseTol" value="" placeholder="ej. 5" /></label>
+          </div>
+          <div class="button-row">
+            <button onclick="runFalsePosition()">Resolver falsa posición</button>
+            <button class="ghost" onclick="loadExample('false-exp')">Ejemplo exp(-x)-x</button>
+          </div>
+          <p class="hint">Funciones permitidas: <code>exp</code>, <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>log</code>, <code>sqrt</code>, <code>abs</code>, <code>pi</code>, <code>e</code>.</p>
+        </aside>
+        <article class="output-panel">
+          <div id="falseOutput" class="output"></div>
+          <canvas id="falseCanvas" width="800" height="360" class="plot"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section id="minimos" class="lab-section alt">
+      <div class="lab-header">
+        <div>
+          <p class="eyebrow">Módulo 4</p>
+          <h2>Aproximación polinomial por mínimos cuadrados</h2>
+          <p>Ajusta un polinomio \(p(x)=a_0+a_1x+...+a_mx^m\) minimizando el error cuadrático global.</p>
+        </div>
+        <div class="math-chip">\(A^TAc=A^Ty\)</div>
+      </div>
+      <div class="lab-grid">
+        <aside class="input-panel">
+          <h3>Entrada de datos</h3>
+          <label>Puntos experimentales</label>
+          <textarea id="leastPoints" rows="6">1;1.5
+2;3.2
+3;6.8
+4;12.1</textarea>
+          <label>Grado del polinomio</label>
+          <input id="leastDegree" value="2" />
+          <div class="button-row">
+            <button onclick="runLeastSquares()">Ajustar polinomio</button>
+            <button class="ghost" onclick="loadExample('least-quadratic')">Ejemplo cuadrático</button>
+          </div>
+        </aside>
+        <article class="output-panel">
+          <div id="leastOutput" class="output"></div>
+          <canvas id="leastCanvas" width="800" height="360" class="plot"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section id="regresion" class="lab-section">
+      <div class="lab-header">
+        <div>
+          <p class="eyebrow">Módulo 5</p>
+          <h2>Regresión lineal, correlación y determinación</h2>
+          <p>Calcula sumatorias, pendiente, intercepto, ecuación de la recta, \(r\) y \(R^2\).</p>
+        </div>
+        <div class="math-chip">\(y=ax+b\)</div>
+      </div>
+      <div class="lab-grid">
+        <aside class="input-panel">
+          <h3>Entrada de datos</h3>
+          <label>Puntos \((x,y)\)</label>
+          <textarea id="regPoints" rows="6">1;2.1
+2;3.9
+3;6.2
+4;7.8</textarea>
+          <div class="button-row">
+            <button onclick="runRegression()">Calcular regresión</button>
+            <button class="ghost" onclick="loadExample('reg-growth')">Ejemplo crecimiento</button>
+          </div>
+        </aside>
+        <article class="output-panel">
+          <div id="regOutput" class="output"></div>
+          <canvas id="regCanvas" width="800" height="360" class="plot"></canvas>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Laboratorio educativo generado para Análisis Numérico · Web estática HTML/CSS/JS.</p>
+    <p>Puede subirse a GitHub Pages, Dokploy, Nginx, Apache o cualquier hosting estático.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
