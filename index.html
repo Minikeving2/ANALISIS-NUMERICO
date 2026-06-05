@@ -24,32 +24,36 @@
           <small>Análisis Numérico · Actividades paso a paso</small>
         </div>
       </div>
-      <div class="badges">
-        <span>MathJax</span>
-        <span>Iteraciones</span>
-        <span>Tablas</span>
+      <div class="module-nav" aria-label="Navegación por módulos">
+        <button type="button" class="nav-pill is-active" data-view="guia">Inicio</button>
+        <button type="button" class="nav-pill" data-view="lagrange">Lagrange</button>
+        <button type="button" class="nav-pill" data-view="lineal">Lineal</button>
+        <button type="button" class="nav-pill" data-view="falsa">Falsa posición</button>
+        <button type="button" class="nav-pill" data-view="minimos">Mínimos</button>
+        <button type="button" class="nav-pill" data-view="regresion">Regresión</button>
+        <button type="button" class="nav-pill" data-view="acerca">Acerca de</button>
       </div>
     </nav>
     <section class="hero-content">
       <div>
-        <p class="eyebrow">Recurso educativo tipo GeoGebra / OVA</p>
-        <h1>Aprende métodos numéricos ingresando valores y viendo cada ciclo del algoritmo.</h1>
-        <p class="lead">Esta web convierte ejercicios de interpolación, falsa posición, mínimos cuadrados y regresión en laboratorios interactivos con sustitución numérica, tablas intermedias, validaciones y resultados interpretados.</p>
+        <p class="eyebrow">Recurso educativo interactivo · OVA</p>
+        <h1>Laboratorio interactivo para el aprendizaje de métodos numéricos.</h1>
+        <p class="lead">Este recurso permite desarrollar ejercicios de interpolación, falsa posición, mínimos cuadrados y regresión mediante entradas de datos, procedimientos paso a paso, tablas, validaciones y resultados interpretados.</p>
         <div class="hero-actions">
-          <a href="#lagrange" class="btn primary">Empezar con Lagrange</a>
-          <a href="#guia" class="btn secondary">Ver guía pedagógica</a>
+          <button type="button" class="btn primary" data-view="lagrange">Empezar con Lagrange</button>
+          <button type="button" class="btn secondary" data-view="guia">Ver módulos</button>
         </div>
       </div>
       <aside class="formula-card">
         <span class="tag">Fórmula central</span>
         <div class="math-display">\[P_n(x)=\sum_{i=0}^{n-1} f(x_i)L_i(x)\]</div>
-        <p>El estudiante ingresa los puntos y el sistema construye las bases \(L_i(x)\), el polinomio y la evaluación.</p>
+        <p>El laboratorio está organizado por módulos para consultar cada método de forma clara, ordenada e independiente.</p>
       </aside>
     </section>
   </header>
 
   <main>
-    <section id="guia" class="section guide">
+    <section id="guia" class="section guide view is-active">
       <div class="section-title">
         <p class="eyebrow">Diseño pedagógico</p>
         <h2>Cómo usar el laboratorio en clase</h2>
@@ -72,16 +76,59 @@
           <p>Cada resultado incluye una conclusión sencilla para relacionar el cálculo con el significado del método.</p>
         </article>
       </div>
+      <div class="selector-heading">
+        <p class="eyebrow">Módulos disponibles</p>
+        <h3>Selecciona el tema que deseas trabajar</h3>
+        <p>Cada módulo presenta una actividad interactiva con datos de entrada, desarrollo matemático, visualización gráfica e interpretación del resultado.</p>
+      </div>
+      <div class="selector-grid">
+        <article class="module-card">
+          <span class="module-number">01</span>
+          <h3>Interpolación de Lagrange</h3>
+          <p>Construcción de bases, polinomio interpolador y evaluación.</p>
+          <button type="button" data-view="lagrange">Abrir módulo</button>
+        </article>
+        <article class="module-card">
+          <span class="module-number">02</span>
+          <h3>Interpolación lineal</h3>
+          <p>Estimación entre dos puntos y cálculo de error porcentual.</p>
+          <button type="button" data-view="lineal">Abrir módulo</button>
+        </article>
+        <article class="module-card">
+          <span class="module-number">03</span>
+          <h3>Falsa posición</h3>
+          <p>Raíces por intervalos, iteraciones, actualización y error.</p>
+          <button type="button" data-view="falsa">Abrir módulo</button>
+        </article>
+        <article class="module-card">
+          <span class="module-number">04</span>
+          <h3>Mínimos cuadrados</h3>
+          <p>Ajuste polinomial usando sistema normal y residuos.</p>
+          <button type="button" data-view="minimos">Abrir módulo</button>
+        </article>
+        <article class="module-card">
+          <span class="module-number">05</span>
+          <h3>Regresión lineal</h3>
+          <p>Pendiente, intercepto, correlación y determinación.</p>
+          <button type="button" data-view="regresion">Abrir módulo</button>
+        </article>
+        <article class="module-card about-card-highlight">
+          <span class="module-number">06</span>
+          <h3>Acerca de</h3>
+          <p>Información del docente, del estudiante, del curso y propósito de la web educativa.</p>
+          <button type="button" data-view="acerca">Abrir módulo</button>
+        </article>
+      </div>
     </section>
 
-    <section id="lagrange" class="lab-section">
+    <section id="lagrange" class="lab-section view">
       <div class="lab-header">
         <div>
           <p class="eyebrow">Módulo 1</p>
           <h2>Interpolación de Lagrange</h2>
           <p>Construye el polinomio interpolador a partir de puntos \((x_i,y_i)\) y visualiza cada base \(L_i(x)\).</p>
         </div>
-        <div class="math-chip">\(P(x)=\sum y_iL_i(x)\)</div>
+        <div class="header-actions"><div class="math-chip">\(P(x)=\sum y_iL_i(x)\)</div><button type="button" class="btn secondary small-btn" data-view="guia">Volver al menú</button></div>
       </div>
       <div class="lab-grid">
         <aside class="input-panel">
@@ -105,14 +152,14 @@
       </div>
     </section>
 
-    <section id="lineal" class="lab-section alt">
+    <section id="lineal" class="lab-section alt view">
       <div class="lab-header">
         <div>
           <p class="eyebrow">Módulo 2</p>
           <h2>Interpolación lineal y error porcentual</h2>
           <p>Permite estimar un valor entre dos puntos y comparar contra un valor real si se conoce.</p>
         </div>
-        <div class="math-chip">\(f(x)=f(x_0)+\frac{f(x_1)-f(x_0)}{x_1-x_0}(x-x_0)\)</div>
+        <div class="header-actions"><div class="math-chip">\(f(x)=f(x_0)+\frac{f(x_1)-f(x_0)}{x_1-x_0}(x-x_0)\)</div><button type="button" class="btn secondary small-btn" data-view="guia">Volver al menú</button></div>
       </div>
       <div class="lab-grid compact">
         <aside class="input-panel">
@@ -137,14 +184,14 @@
       </div>
     </section>
 
-    <section id="falsa" class="lab-section">
+    <section id="falsa" class="lab-section view">
       <div class="lab-header">
         <div>
           <p class="eyebrow">Módulo 3</p>
           <h2>Método de Falsa Posición</h2>
           <p>Analiza intervalos, calcula \(x_r\), actualiza los extremos y detiene por iteraciones o por error.</p>
         </div>
-        <div class="math-chip">\(x_r=b-\frac{f(b)(a-b)}{f(a)-f(b)}\)</div>
+        <div class="header-actions"><div class="math-chip">\(x_r=b-\frac{f(b)(a-b)}{f(a)-f(b)}\)</div><button type="button" class="btn secondary small-btn" data-view="guia">Volver al menú</button></div>
       </div>
       <div class="lab-grid">
         <aside class="input-panel">
@@ -170,14 +217,14 @@
       </div>
     </section>
 
-    <section id="minimos" class="lab-section alt">
+    <section id="minimos" class="lab-section alt view">
       <div class="lab-header">
         <div>
           <p class="eyebrow">Módulo 4</p>
           <h2>Aproximación polinomial por mínimos cuadrados</h2>
           <p>Ajusta un polinomio \(p(x)=a_0+a_1x+...+a_mx^m\) minimizando el error cuadrático global.</p>
         </div>
-        <div class="math-chip">\(A^TAc=A^Ty\)</div>
+        <div class="header-actions"><div class="math-chip">\(A^TAc=A^Ty\)</div><button type="button" class="btn secondary small-btn" data-view="guia">Volver al menú</button></div>
       </div>
       <div class="lab-grid">
         <aside class="input-panel">
@@ -201,14 +248,14 @@
       </div>
     </section>
 
-    <section id="regresion" class="lab-section">
+    <section id="regresion" class="lab-section view">
       <div class="lab-header">
         <div>
           <p class="eyebrow">Módulo 5</p>
           <h2>Regresión lineal, correlación y determinación</h2>
           <p>Calcula sumatorias, pendiente, intercepto, ecuación de la recta, \(r\) y \(R^2\).</p>
         </div>
-        <div class="math-chip">\(y=ax+b\)</div>
+        <div class="header-actions"><div class="math-chip">\(y=ax+b\)</div><button type="button" class="btn secondary small-btn" data-view="guia">Volver al menú</button></div>
       </div>
       <div class="lab-grid">
         <aside class="input-panel">
@@ -230,11 +277,68 @@
       </div>
     </section>
 
+    <section id="acerca" class="section view">
+      <div class="section-title">
+        <p class="eyebrow">Módulo 6</p>
+        <h2>Acerca de este proyecto</h2>
+        <p>Espacio de presentación institucional del laboratorio web, con los datos del docente, del estudiante y el propósito académico del recurso.</p>
+      </div>
+
+      <div class="about-summary">
+        <div class="about-pill">Programa: Ingeniería de Sistemas</div>
+        <div class="about-pill">Asignatura: Análisis Numérico</div>
+        <div class="about-pill">Universidad Simón Bolívar · Sede Cúcuta</div>
+      </div>
+
+      <div class="about-grid">
+        <article class="profile-card">
+          <div class="profile-photo-wrap">
+            <img src="resource/camilo-foto.png" alt="Fotografía de Cristian Camilo Carrillo Lopez" class="profile-photo" />
+          </div>
+          <div class="profile-copy">
+            <p class="eyebrow">Estudiante</p>
+            <h3>Cristian Camilo Carrillo Lopez</h3>
+            <p>Estudiante de <strong>Ingeniería de Sistemas</strong> de la <strong>Universidad Simón Bolívar, sede Cúcuta</strong>, participante en la construcción del recurso web académico.</p>
+          </div>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-photo-wrap">
+            <img src="resource/kevin-animado.png" alt="Fotografía de Kevin Eduardo Garcia Moreno" class="profile-photo" />
+          </div>
+          <div class="profile-copy">
+            <p class="eyebrow">Estudiante</p>
+            <h3>Kevin Eduardo Garcia Moreno</h3>
+            <p>Estudiante de <strong>Ingeniería de Sistemas</strong> de la <strong>Universidad Simón Bolívar, sede Cúcuta</strong>, participante en la construcción del recurso web académico.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="about-text-grid">
+        <article class="output-card">
+          <h3>¿Por qué se hizo esta web?</h3>
+          <p>Esta web se desarrolló como un apoyo didáctico para la materia de <strong>Análisis Numérico</strong>, con el fin de facilitar la comprensión de los métodos vistos en clase mediante una experiencia visual, interactiva y paso a paso.</p>
+          <p>La intención es que el estudiante no solo vea el resultado final, sino también el procedimiento: datos de entrada, fórmulas utilizadas, iteraciones, tablas y conclusiones. De este modo, el aprendizaje resulta más claro, dinámico y práctico.</p>
+        </article>
+
+        <article class="output-card">
+          <h3>Contexto académico</h3>
+          <ul class="about-list">
+            <li><strong>Programa:</strong> Ingeniería de Sistemas</li>
+            <li><strong>Universidad:</strong> Universidad Simón Bolívar</li>
+            <li><strong>Sede:</strong> Cúcuta</li>
+            <li><strong>Asignatura:</strong> Análisis Numérico</li>
+            <li><strong>Tipo de recurso:</strong> Laboratorio web interactivo para el aprendizaje de métodos numéricos</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    <p>Laboratorio educativo generado para Análisis Numérico · Web estática HTML/CSS/JS.</p>
-    <p>Puede subirse a GitHub Pages, Dokploy, Nginx, Apache o cualquier hosting estático.</p>
+    <p>Laboratorio educativo desarrollado para la asignatura Análisis Numérico · Ingeniería de Sistemas.</p>
+    <p>Universidad Simón Bolívar · Sede Cúcuta.</p>
   </footer>
 
   <script src="app.js"></script>

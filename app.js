@@ -539,10 +539,65 @@ function plotFunction(canvasId, points, fn, title) {
   ctx.fillText(`y: ${fmt(minY,2)} a ${fmt(maxY,2)}`, W-160, H-14);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  runLagrange();
-  runLinearInterpolation();
-  runFalsePosition();
-  runLeastSquares();
-  runRegression();
-});
+const moduleRunners = {
+  lagrange: runLagrange,
+  lineal: runLinearInterpolation,
+  falsa: runFalsePosition,
+  minimos: runLeastSquares,
+  regresion: runRegression
+};
+
+function setActiveNavigation(viewId) {
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    const isActive = btn.dataset.view === viewId;
+    btn.classList.toggle('is-active', isActive);
+    if (btn.classList.contains('nav-pill')) {
+      btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+    }
+  });
+}
+
+function showView(viewId, { replaceHash = false, scroll = true } = {}) {
+  const selectedView = document.getElementById(viewId) || document.getElementById('guia');
+  const selectedId = selectedView.id;
+
+  document.querySelectorAll('.view').forEach(view => {
+    view.classList.toggle('is-active', view.id === selectedId);
+  });
+  setActiveNavigation(selectedId);
+
+  const desiredHash = `#${selectedId}`;
+  if (window.location.hash !== desiredHash) {
+    const method = replaceHash ? 'replaceState' : 'pushState';
+    window.history[method](null, '', desiredHash);
+  }
+
+  if (moduleRunners[selectedId]) {
+    moduleRunners[selectedId]();
+  } else {
+    renderMath();
+  }
+
+  if (scroll) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function initModuleNavigation() {
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-view]');
+    if (!trigger) return;
+    event.preventDefault();
+    showView(trigger.dataset.view);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const viewId = window.location.hash.replace('#', '') || 'guia';
+    showView(viewId, { replaceHash: true, scroll: true });
+  });
+
+  const initialView = window.location.hash.replace('#', '') || 'guia';
+  showView(initialView, { replaceHash: true, scroll: false });
+}
+
+document.addEventListener('DOMContentLoaded', initModuleNavigation);
